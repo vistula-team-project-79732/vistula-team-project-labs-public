@@ -13,4 +13,6 @@ public class Book {
     public void setTitle(String title){this.title=title;}
     public String getDescription(){return description;}
     public void setDescription(String description){this.description=description;}
+    @Transient
+    public String getStudentId(){return StudentProfile.STUDENT_ID;}
 }
