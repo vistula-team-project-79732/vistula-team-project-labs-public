@@ -9,9 +9,11 @@ import org.springframework.web.server.ResponseStatusException;
 @RequestMapping("/api/authors")
 public class AuthorController {
     private final AuthorRepository repository;
+    private final BookRepository bookRepository;
 
-    public AuthorController(AuthorRepository repository) {
+    public AuthorController(AuthorRepository repository, BookRepository bookRepository) {
         this.repository = repository;
+        this.bookRepository = bookRepository;
     }
 
     @GetMapping
@@ -28,5 +30,11 @@ public class AuthorController {
     @ResponseStatus(HttpStatus.CREATED)
     public Author create(@RequestBody Author author) {
         return repository.save(new Author(author.getFirstName(), author.getLastName()));
+    }
+
+    @GetMapping("/{id}/books")
+    public List<Book> books(@PathVariable Long id) {
+        get(id);
+        return bookRepository.findByAuthor_Id(id);
     }
 }
